@@ -1014,11 +1014,31 @@ section h2 {
   font-weight: 500;
 }
 
-.booking-deposit-policies p {
-  margin: 0.75rem 0 0;
+.booking-deposit-policies ul {
+  margin: 0.7rem 0 0;
+  padding-left: 1.1rem;
   color: var(--color-text-muted);
   font-size: 0.82rem;
-  line-height: 1.55;
+  line-height: 1.5;
+}
+
+.booking-deposit-policies li + li {
+  margin-top: 0.4rem;
+}
+
+.booking-deposit-policies strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.booking-deposit-policies p {
+  margin: 0.65rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.booking-deposit-policies a {
+  color: var(--color-accent);
 }
 
 .booking-deposit-confirmed {
