@@ -183,16 +183,26 @@ function initWorkSlideshows() {
     }
   };
 
+  const phone = () => {
+    try {
+      return window.matchMedia('(max-width: 700px)').matches;
+    } catch (_) {
+      return false;
+    }
+  };
+
   document.querySelectorAll('.work-slideshow').forEach((root) => {
     const track = root.querySelector('.work-slideshow-track');
     const group = root.querySelector('.work-slideshow-group');
     if (!track || !group || group.children.length < 2) return;
 
-    if (!reduced()) {
+    if (!reduced() && !phone()) {
       const clone = group.cloneNode(true);
       clone.setAttribute('aria-hidden', 'true');
       clone.querySelectorAll('button').forEach((btn) => btn.setAttribute('tabindex', '-1'));
       track.appendChild(clone);
+      // Same seconds per photo as the fashion row (10 photos in 70s).
+      track.style.animationDuration = `${group.children.length * 7}s`;
     }
 
     const syncPause = () => {

@@ -696,12 +696,24 @@ section h2 {
 }
 
 @media (max-width: 700px) {
+  .work-slideshow {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .work-slideshow-track {
+    animation: none;
+  }
+
   .work-slideshow .work-slide {
-    width: calc(56vh * 0.75);
+    width: 78vw;
+    scroll-snap-align: center;
   }
 
   .work-slideshow .work-item {
-    height: 56vh;
+    height: auto;
+    aspect-ratio: 3 / 4;
   }
 }
 
