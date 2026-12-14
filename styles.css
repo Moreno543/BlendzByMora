@@ -416,6 +416,64 @@ section h2 {
   border-color: rgba(201, 169, 98, 0.3);
 }
 
+.services-grid:has(.service-card--photo) {
+  align-items: start;
+}
+
+.service-card--photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.service-card--photo .service-content {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.service-card--photo .service-desc {
+  min-height: 0;
+}
+
+.service-card--photo .service-price {
+  margin-bottom: 1rem;
+}
+
+.service-photo {
+  position: relative;
+}
+
+.service-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 78% 22%;
+}
+
+.service-photo::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 38%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.service-photo-book {
+  position: absolute;
+  left: 50%;
+  bottom: 1.15rem;
+  z-index: 1;
+  transform: translateX(-50%);
+  background: rgba(10, 10, 10, 0.35);
+}
+
+.service-photo-book:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
 .service-content h3 {
   font-family: var(--font-display);
   font-size: 1.5rem;
@@ -529,6 +587,10 @@ section h2 {
   padding: 3.5rem 2rem 0;
 }
 
+.work-slideshow + .work-portfolio {
+  padding-top: 3.25rem;
+}
+
 .work-portfolio h3 {
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2rem);
@@ -584,9 +646,73 @@ section h2 {
   transition: transform 0.35s ease;
 }
 
+.work-item img.lmi-portrait {
+  object-position: 78% 22%;
+}
+
 .work-item:hover img,
 .work-item:focus-visible img {
   transform: scale(1.04);
+}
+
+.work-slideshow {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.work-slideshow-track {
+  display: flex;
+  width: max-content;
+  animation: work-marquee 70s linear infinite;
+}
+
+.work-slideshow:hover .work-slideshow-track,
+.work-slideshow.is-paused .work-slideshow-track {
+  animation-play-state: paused;
+}
+
+.work-slideshow-group {
+  display: flex;
+  gap: 0.85rem;
+  padding-right: 0.85rem;
+}
+
+.work-slideshow .work-slide {
+  flex: 0 0 auto;
+  width: calc(min(70vh, 640px) * 0.75);
+  margin: 0;
+}
+
+.work-slideshow .work-item {
+  width: 100%;
+  height: min(70vh, 640px);
+  aspect-ratio: auto;
+}
+
+@keyframes work-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 700px) {
+  .work-slideshow .work-slide {
+    width: calc(56vh * 0.75);
+  }
+
+  .work-slideshow .work-item {
+    height: 56vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-slideshow {
+    overflow-x: auto;
+  }
+
+  .work-slideshow-track {
+    animation: none;
+  }
 }
 
 .work-lightbox {

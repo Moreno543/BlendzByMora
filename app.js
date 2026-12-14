@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initMobileMenu();
   initWorkLightbox();
+  initWorkSlideshows();
   initInPageHashScrollOnLoad();
   initNavScroll();
   initDatePicker();
@@ -170,6 +171,41 @@ function initWorkLightbox() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && lightbox.classList.contains('is-open')) close();
+  });
+}
+
+function initWorkSlideshows() {
+  const reduced = () => {
+    try {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  document.querySelectorAll('.work-slideshow').forEach((root) => {
+    const track = root.querySelector('.work-slideshow-track');
+    const group = root.querySelector('.work-slideshow-group');
+    if (!track || !group || group.children.length < 2) return;
+
+    if (!reduced()) {
+      const clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('button').forEach((btn) => btn.setAttribute('tabindex', '-1'));
+      track.appendChild(clone);
+    }
+
+    const syncPause = () => {
+      const lightboxOpen = document.getElementById('work-lightbox')?.classList.contains('is-open');
+      root.classList.toggle('is-paused', document.hidden || lightboxOpen);
+    };
+
+    document.addEventListener('visibilitychange', syncPause);
+    const lightbox = document.getElementById('work-lightbox');
+    if (lightbox) {
+      new MutationObserver(syncPause).observe(lightbox, { attributes: true, attributeFilter: ['class'] });
+    }
+    syncPause();
   });
 }
 
